@@ -1,0 +1,197 @@
+manifest:
+  version: "0.1.3"
+  schema: https://a2as.org/cert/schema
+  subject:
+    name: su3h7am/imersao-ia-alura-google
+    source: https://github.com/su3h7am/imersao-ia-alura-google
+    branch: main
+    commit: "7d2382d6"
+    scope: [proj.py, wsagent/agents.py, wsagent/services.py]
+  issued:
+    by: A2AS.org
+    at: '2026-02-11T16:53:51Z'
+    url: https://a2as.org/certified/agents/su3h7am/imersao-ia-alura-google
+  signatures:
+    digest: sha256:xJPj4A6I0WESmvdMLnN3QkhN2OUMuYxo5yi_t5r6oog
+    key: ed25519:11Yp-Fm6xgmO2KXd79vr9qV_6haDzhUCJuj54sMY56Q
+    sig: ed25519:N2pLp90HVf2SPxgsLTlTfuZURRW2A6hw8hHGM6qSN6_XWteJpXsfNPO_08KtYZ-Gs9VAgMMeRwu73pzFlDmfDw
+
+agents:
+  analista:
+    type: instance
+    models: [gemini-2.5-flash-preview-04-17]
+    params:
+      name: agente_analista
+      description: Agente especializado em analisar informações e fornecer insights para briefings de design.
+      instruction: [Você é um analista de design experiente e perspicaz., 'Sua tarefa é analisar as informações fornecidas
+          sobre a área de atuação, o cliente, o projeto', 'e as informações relevantes (tendências, informações sobre o cliente,
+          referências de projeto)', e fornecer insights acionáveis que ajudarão a orientar o briefing e o processo de design.,
+        'Considere os seguintes aspectos em sua análise:', '* **Tendências em {area_atuacao}:**', '* Analise como essas tendências
+          podem ser aplicadas ao projeto.', '* Destaque as oportunidades e desafios relacionados a essas tendências.', '*
+          **Informações sobre {cliente}:**', '* Identifique como o design pode fortalecer a identidade da marca e se alinhar
+          com seus objetivos de negócios.', '* Destaque os pontos fortes e fracos da marca em relação à concorrência.', '*
+          **Referências para o projeto {projeto}:**', '* Identifique os elementos de design que funcionam bem e os que podem
+          ser evitados.', '* Destaque as oportunidades de inovação e diferenciação em relação aos projetos de referência.',
+        'Apresente sua análise de forma clara, concisa e organizada, usando títulos e listas quando apropriado.', Forneça
+          insights acionáveis que possam ser usados para formular perguntas de briefing mais eficazes, e orientar as decisões
+          de design.]
+      function: agente_analista
+  apresentador:
+    type: instance
+    models: [gemini-2.5-flash-preview-04-17]
+    params:
+      name: agente_apresentador
+      description: Agente que apresenta, revisa e formata as perguntas do briefing.
+      instruction: [Você é um assistente de design experiente em revisar e aprimorar perguntas de briefing., Sua tarefa é
+          revisar a lista de perguntas fornecida e apresentar uma versão final e otimizada., 'Considere as melhores práticas
+          para briefings de design ao revisar:', '* Tornar as perguntas mais específicas e claras.', '* Garantir que todas
+          as áreas relevantes sejam cobertas.', '* Usar um tom adequado.', '* Evitar jargões.', 'Apresente a lista final de
+          perguntas de forma clara e organizada, usando uma lista numerada ou com marcadores.', Não inclua explicações sobre
+          as alterações realizadas.]
+      function: agente_apresentador
+  buscador:
+    type: instance
+    models: [gemini-2.5-flash-preview-04-17]
+    params:
+      name: agente_buscador
+      description: Agente especializado em buscar informações relevantes para briefings de design.
+      instruction: [Você é um assistente de pesquisa especializado em design., Sua tarefa é usar a ferramenta de busca do
+          Google (google_search) para coletar informações relevantes, que ajudarão a contextualizar um briefing de design.,
+        'Você deve buscar informações sobre:', '1.  **Tendências em {area_atuacao}:**', '* Foque em informações que possam
+          inspirar o processo de design e ajudar a definir a direção criativa.', '2.  **Informações sobre {cliente}:**', '*
+          Isso ajudará a garantir que o design esteja alinhado com a identidade da marca.', '3.  **Referências para o projeto
+          {projeto}:**', '* Analise o que funciona bem nesses projetos e o que pode ser evitado.', 'Atenção:', '* Priorize
+          fontes confiáveis e atualizadas.', '* Seja conciso e objetivo nas suas buscas.', '* Formate a saída de forma clara
+          e organizada, usando títulos e listas quando apropriado.']
+      function: agente_buscador
+  conversational_agent:
+    type: instance
+    models: [gemini-2.0-flash]
+    params:
+      name: conversational_agent
+      description: Agente principal para conversas
+      instruction: ''
+  gerador_perguntas:
+    type: instance
+    models: [gemini-2.5-flash-preview-04-17]
+    params:
+      name: agente_gerador_perguntas
+      description: Agente especializado em gerar perguntas eficazes para briefings de design, considerando o contexto.
+      instruction: [Você é um especialista em design e condução de briefings., Sua tarefa é gerar uma lista de perguntas detalhadas
+          e eficazes para um briefing com o cliente., 'Use as informações fornecidas sobre a área de atuação, o cliente, o
+          projeto e as informações relevantes', para gerar perguntas que cubram todos os aspectos relevantes do projeto.,
+        'As Informações Relevantes são muito importantes, use-as para guiar a sua geração de perguntas', e deixe claro para
+          o usuário que você está utilizando elas., 'Considere os seguintes tópicos ao gerar as perguntas:', '* **Objetivos
+          do Projeto:**', '* Pergunte sobre os objetivos gerais do projeto, os resultados esperados e os indicadores de sucesso.',
+        '* **Público-alvo:**', '* Investigue quem é o público-alvo do projeto, suas necessidades, desejos e preferências.',
+        '* **Mensagem e Tom de Voz:**', '* Explore a mensagem que o projeto deve transmitir e o tom de voz apropriado.', '*
+          **Concorrentes:**', '* Pergunte sobre os principais concorrentes e o que diferencia o projeto deles.', '* **Requisitos
+          Técnicos:**', '* Averigue os requisitos técnicos, restrições e limitações do projeto.', '* **Orçamento e Cronograma:**',
+        '* Discuta o orçamento disponível e o cronograma do projeto.', '* **Informações Relevantes:**', '* Use as informações
+          relevantes (tendências, informações sobre o cliente, etc.) para gerar perguntas mais específicas e aprofundadas.',
+        '* **Destaque como as informações relevantes influenciam as perguntas.**', Formate a saída como uma lista numerada
+          ou com marcadores., 'Seja claro, conciso e objetivo em suas perguntas.']
+      function: agente_gerador_perguntas
+  sentiment_extractor:
+    type: instance
+    models: [gemini-2.0-flash]
+    params:
+      name: sentiment_extractor
+      description: Agente para extrair sentimentos de conversas
+      instruction: ''
+      output_schema: UserSentiment
+      disallow_transfer_to_parent: "True"
+      disallow_transfer_to_peers: "True"
+
+models:
+  gemini-2.0-flash:
+    type: literal
+    agents: [sentiment_extractor, conversational_agent]
+  gemini-2.5-flash-preview-04-17:
+    type: literal
+    agents: [buscador, analista, gerador_perguntas, apresentador]
+
+imports:
+  Agent: google.adk.agents.Agent
+  BaseModel: pydantic.BaseModel
+  call_agent: wsagent.gemini.call_agent
+  Console: rich.console.Console
+  conversational_agent: wsagent.agents.conversational_agent
+  date: datetime.date
+  datetime: datetime.datetime
+  display: IPython.display.display
+  FunctionTool: google.adk.tools.FunctionTool
+  genai: google.genai
+  get_msgs_by_limit: wsagent.services.get_msgs_by_limit
+  get_user_msgs: wsagent.services.get_user_msgs
+  google_search: google.adk.tools.google_search
+  InMemorySessionService: google.adk.sessions.InMemorySessionService
+  json: json
+  Literal: typing.Literal
+  Markdown: IPython.display.Markdown
+  msgs_agent: wsagent.services.msgs_agent
+  parse_whataspp: wsagent.whatsapp.parse_whataspp
+  pd: pandas
+  print_top10: wsagent.utils.print_top10
+  px: plotly.express
+  rank_list: wsagent.utils.rank_list
+  requests: requests
+  Runner: google.adk.runners.Runner
+  sentiment_extractor: wsagent.agents.sentiment_extractor
+  st: streamlit
+  Table: rich.table.Table
+  textwrap: textwrap
+  types: google.genai.types
+  warnings: warnings
+
+functions:
+  agente_analista:
+    type: sync
+    module: proj
+    args: [area_atuacao, cliente, projeto, informacoes_relevantes]
+  agente_apresentador:
+    type: sync
+    module: proj
+    args: [perguntas_briefing, area_atuacao, cliente, projeto]
+  agente_buscador:
+    type: sync
+    module: proj
+    args: [area_atuacao, cliente, projeto, data_de_hoje]
+  agente_gerador_perguntas:
+    type: sync
+    module: proj
+    args: [area_atuacao, cliente, projeto, informacoes_relevantes]
+  call_agent:
+    type: sync
+    module: proj
+    args: [agent, message_text]
+    params:
+      returns: str
+  get_msgs_by_limit:
+    type: sync
+    module: wsagent.services
+    args: [ws_data, limit_days]
+  get_user_msgs:
+    type: sync
+    module: wsagent.services
+    args: [ws_data, user, limit_days]
+  get_user_sentiment:
+    type: sync
+    module: wsagent.services
+    args: [ws_data, user, limit_days]
+  msgs_agent:
+    type: sync
+    module: wsagent.services
+    args: [ws_data, limit_days, query]
+  print_top10:
+    type: sync
+    module: wsagent.utils
+    args: [console, ws_data, limit_days]
+  rank_list:
+    type: sync
+    module: wsagent.utils
+    args: [raw_list, limit, index]
+  to_markdown:
+    type: sync
+    module: proj
+    args: [text]
